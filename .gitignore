@@ -1,0 +1,21 @@
+# .gitignore
+# Variables de entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Dependencias
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Carpeta de comunicación runtime (si no quieres subirla)
+comunicacion/

@@ -4,15 +4,21 @@ const net = require('net');
 const express = require('express');
 const { Client, GatewayIntentBits, SlashCommandBuilder, REST, Routes } = require('discord.js');
 
+require('dotenv').config();
 // ============================================================
 // CONFIGURACIÓN
 // ============================================================
 const COMUNICACION_DIR = path.join(__dirname, 'comunicacion');
 const ESTADO_FILE      = path.join(COMUNICACION_DIR, 'estado.json');
 
-const DISCORD_TOKEN = process.env.DISCORD_TOKEN || 'MTUxNDI2ODA1ODk4MDcxMjYwOA.GWgLOw.yDtdFW5hDWg4XNB2wnIAkRlnBvhtHsEyMTYqKU';
-const CLIENT_ID     = process.env.CLIENT_ID || '1514268058980712608';
-const GUILD_ID      = process.env.GUILD_ID || '559428058172489748';
+const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
+const CLIENT_ID     = process.env.CLIENT_ID;
+const GUILD_ID      = process.env.GUILD_ID;
+
+if (!DISCORD_TOKEN || !CLIENT_ID || !GUILD_ID) {
+    console.error('[CONFIG] Faltan variables en .env (DISCORD_TOKEN, CLIENT_ID, GUILD_ID).');
+    process.exit(1);
+}
 
 // Asegurar carpeta de comunicación
 if (!fs.existsSync(COMUNICACION_DIR)) {
