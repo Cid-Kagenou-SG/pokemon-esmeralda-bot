@@ -1,0 +1,20 @@
+{
+  "name": "pokemonbot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discordjs/rest": "^2.6.1",
+    "discord-api-types": "^0.38.48",
+    "discord.js": "^14.26.4",
+    "express": "^5.2.1",
+    "ws": "^8.21.0"
+  }
+}
