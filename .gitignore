@@ -19,3 +19,5 @@ Thumbs.db
 
 # Carpeta de comunicación runtime (si no quieres subirla)
 comunicacion/
+
+estado.json

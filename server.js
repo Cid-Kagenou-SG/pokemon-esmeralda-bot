@@ -155,7 +155,7 @@ const commands = [
                 .setMinValue(1)
                 .setMaxValue(6)),
     new SlashCommandBuilder()
-        .setName('equipo')
+        .setName('team')
         .setDescription('Ver el equipo completo del rival'),
     new SlashCommandBuilder()
         .setName('ayuda')
@@ -195,7 +195,7 @@ client.once('ready', () => {
     console.log('    /estado  — Ver estado del combate');
     console.log('    /mov [1-4]   — Forzar movimiento del rival');
     console.log('    /swap [1-6]  — Forzar cambio del rival');
-    console.log('    /equipo  — Ver equipo completo');
+    console.log('    /team  — Ver equipo completo');
     console.log('    /ayuda   — Mostrar esta ayuda');
     console.log('═══════════════════════════════════════════════════');
 });
@@ -291,8 +291,8 @@ client.on('interactionCreate', async (interaction) => {
         return;
     }
 
-    // ── /equipo ─────────────────────────────────────────────
-    if (commandName === 'equipo') {
+    // ── /team ─────────────────────────────────────────────
+    if (commandName === 'team') {
         if (!estadoActual || !estadoActual.enCombate) {
             return interaction.reply({
                 content: '🎮 No hay combate activo.',
@@ -300,10 +300,14 @@ client.on('interactionCreate', async (interaction) => {
             });
         }
 
-        let texto = '**Equipo del Rival:**\n\n';
+        let texto = '**🟥 Equipo del Rival:**\n\n';
         if (estadoActual.equipoRival && estadoActual.equipoRival.length > 0) {
             estadoActual.equipoRival.forEach((mon, i) => {
-                texto += `**[${i + 1}]** Species: ${mon.species} | HP: ${mon.hp}/${mon.maxHp} | Nv: ${mon.level}\n`;
+                const estadoVida = mon.hp <= 0 ? '💀 (Debilitado)' : `❤️ HP: ${mon.hp}/${mon.maxHp}`;
+                texto += `**[${i + 1}]** Species: ${mon.species} | Nv: ${mon.level} | ${estadoVida}\n`;
+                if (mon.moves && mon.moves.length > 0) {
+                    texto += `     Movs: ${mon.moves.join(', ')}\n`;
+                }
             });
         } else {
             texto += 'No hay datos de equipo disponibles.';
@@ -320,7 +324,7 @@ client.on('interactionCreate', async (interaction) => {
                 '`/mov [1-4]` — Forzar movimiento del rival\n' +
                 '`/swap [1-6]` — Forzar cambio del rival\n' +
                 '`/estado` — Ver estado actual del combate\n' +
-                '`/equipo` — Ver equipo completo del rival\n' +
+                '`/team` — Ver equipo completo del rival\n' +
                 '`/ayuda` — Mostrar esta ayuda\n\n' +
                 '💡 **Cómo funciona:**\n' +
                 '1. Inicia un combate en mGBA\n' +

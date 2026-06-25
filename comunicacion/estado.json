@@ -1,42 +1,6 @@
 {
   "enCombate": true,
-  "turno": 2,
-  "jugador": {
-    "tipo": "activo",
-    "species": 281,
-    "level": 19,
-    "hp": 55,
-    "maxHp": 55,
-    "attack": 40,
-    "defense": 27,
-    "speed": 27,
-    "spAtk": 47,
-    "spDef": 33,
-    "moves": [
-      64,
-      317,
-      24,
-      52
-    ]
-  },
-  "rival": {
-    "tipo": "activo",
-    "species": 356,
-    "level": 13,
-    "hp": 17,
-    "maxHp": 33,
-    "attack": 17,
-    "defense": 21,
-    "speed": 22,
-    "spAtk": 17,
-    "spDef": 21,
-    "moves": [
-      117,
-      96,
-      93,
-      197
-    ]
-  },
-  "esperandoComando": true,
-  "timeout": 60
+  "turno": 1,
+  "esperandoComando": false,
+  "comando": "mov 2"
 }
